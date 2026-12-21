@@ -6,7 +6,7 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint src",
-    "test": "npm run build && node --env-file=.env --test dist/tests"
+    "test": "npm run build && node --env-file-if-exists=.env --test dist/tests"
   },
   "keywords": [],
   "type": "module",
