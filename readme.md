@@ -311,4 +311,7 @@ By exploring this repository, developers can understand how to:
 
 ## License
 
-Add a suitable open-source license before publishing the repository.
+## License
+
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
