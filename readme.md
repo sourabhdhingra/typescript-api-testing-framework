@@ -43,6 +43,9 @@ This project deliberately uses Node.js's built-in test runner to demonstrate tha
 
 ```text
 typescript-api-testing-framework/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── src/
 │   ├── api/
 │   │   └── trade-api-client.ts
@@ -64,14 +67,17 @@ typescript-api-testing-framework/
 │   │   └── framework.test.ts
 │   └── validators/
 │       └── response.validator.ts
-├── .env                 # Local configuration; not committed
-├── .env.example         # Configuration template
+├── .env.example
 ├── .gitignore
 ├── .oxlintrc.json
+├── LICENSE
 ├── package.json
 ├── package-lock.json
+├── README.md
 └── tsconfig.json
 ```
+
+The local `.env` file is intentionally excluded from version control and is therefore not shown in the repository structure.
 
 ### Component Responsibilities
 
@@ -171,11 +177,13 @@ The TypeScript configuration module validates the supplied values and exposes th
 
 ### Environment configuration in CI/CD
 
-In CI/CD environments, configuration values should be supplied through pipeline variables or environment-specific variable groups.
+In CI/CD environments, configuration values are supplied through pipeline environment variables or environment-specific variable groups.
 
 The framework does not need separate configuration files or hardcoded environment URLs in `package.json`.
 
 Sensitive values such as credentials and API tokens should be managed through the CI/CD platform's secret-management facilities.
+
+The GitHub Actions workflow currently supplies the LOCAL configuration required by the mocked tests.
 
 ### Configuration file conventions
 
@@ -222,6 +230,8 @@ cp .env.example .env
 
 Review the values and select the environment you intend to use.
 
+The `.env` file is intended for local configuration and should not be committed.
+
 ### Build
 
 Compile the TypeScript source:
@@ -258,6 +268,8 @@ The test script:
 2. Loads the local `.env` file if it exists.
 3. Executes the compiled tests using Node.js's built-in test runner.
 
+The optional environment-file loading allows the same test command to run locally and in CI/CD without requiring a committed `.env` file.
+
 ## Available npm Scripts
 
 | Command | Purpose |
@@ -266,6 +278,23 @@ The test script:
 | `npm run typecheck` | Perform type-checking without emitting files |
 | `npm run lint` | Run Oxlint |
 | `npm test` | Build the project and execute tests |
+
+## Continuous Integration
+
+The project uses GitHub Actions to automate validation when code is pushed to `main` or a pull request targets `main`.
+
+The CI workflow performs the following operations:
+
+1. Checks out the repository.
+2. Sets up Node.js.
+3. Installs dependencies using `npm ci`.
+4. Runs TypeScript type-checking.
+5. Runs Oxlint.
+6. Builds the project and executes automated tests.
+
+Configuration is supplied through GitHub Actions environment variables rather than requiring a local `.env` file.
+
+This provides a repeatable validation process without duplicating build and test commands in the pipeline.
 
 ## Test Coverage Areas
 
@@ -308,10 +337,10 @@ By exploring this repository, developers can understand how to:
 - Manage and validate environment-specific configuration.
 - Test successful and unsuccessful scenarios.
 - Organise a maintainable TypeScript testing project.
-
-## License
+- Automate project validation using CI/CD.
 
 ## License
 
 This project is licensed under the MIT License.
+
 See the [LICENSE](LICENSE) file for details.
